@@ -1,24 +1,13 @@
 from abc import ABC, abstractmethod
 
+
 class Piece(ABC):
     def __init__(self, color, position):
-        """
-        Inicializuje šachovou figurku.
-        
-        :param color: Barva figurky ('white' nebo 'black').
-        :param position: Aktuální pozice na šachovnici jako tuple (row, col).
-        """
         self.__color = color
         self.__position = position
 
     @abstractmethod
     def possible_moves(self):
-        """
-        Vrací všechny možné pohyby figurky.
-        Musí být implementováno v podtřídách.
-        
-        :return: Seznam možných pozic [(row, col), ...].
-        """
         pass
 
     @staticmethod
@@ -43,19 +32,22 @@ class Piece(ABC):
 
 class Pawn(Piece):
     def possible_moves(self):
+        row, col = self.position
+        if self.color == 'white':
+            move = (row + 1, col)
+        else:
+            move = (row - 1, col)
+
+        if self.is_position_on_board(move):
+            return [move]
         return []
-    
+
     def __str__(self):
         return f'Pawn({self.color}) at position {self.position}'
 
 
 class Knight(Piece):
     def possible_moves(self):
-        """
-        Vrací všechny možné tahy jezdce.
-        
-        :return: Seznam možných pozic [(row, col), ...].
-        """
         row, col = self.position
         moves = [
             (row + 2, col + 1), (row + 2, col - 1),
@@ -63,7 +55,6 @@ class Knight(Piece):
             (row + 1, col + 2), (row + 1, col - 2),
             (row - 1, col + 2), (row - 1, col - 2)
         ]
-        # Filtruje tahy, které jsou mimo šachovnici
         final_moves = []
         for move in moves:
             if self.is_position_on_board(move):
@@ -75,19 +66,76 @@ class Knight(Piece):
 
 
 class Bishop(Piece):
-    pass
+    def possible_moves(self):
+        row, col = self.position
+        final_moves = []
+        directions = [(1, 1), (1, -1), (-1, 1), (-1, -1)]
+        for dr, dc in directions:
+            r, c = row + dr, col + dc
+            while self.is_position_on_board((r, c)):
+                final_moves.append((r, c))
+                r += dr
+                c += dc
+        return final_moves
+
+    def __str__(self):
+        return f'Bishop({self.color}) at position {self.position}'
 
 
 class Rook(Piece):
-    pass
+    def possible_moves(self):
+        row, col = self.position
+        final_moves = []
+        directions = [(1, 0), (-1, 0), (0, 1), (0, -1)]
+        for dr, dc in directions:
+            r, c = row + dr, col + dc
+            while self.is_position_on_board((r, c)):
+                final_moves.append((r, c))
+                r += dr
+                c += dc
+        return final_moves
+
+    def __str__(self):
+        return f'Rook({self.color}) at position {self.position}'
 
 
 class Queen(Piece):
-    pass
+    def possible_moves(self):
+        row, col = self.position
+        final_moves = []
+        directions = [
+            (1, 0), (-1, 0), (0, 1), (0, -1),
+            (1, 1), (1, -1), (-1, 1), (-1, -1)
+        ]
+        for dr, dc in directions:
+            r, c = row + dr, col + dc
+            while self.is_position_on_board((r, c)):
+                final_moves.append((r, c))
+                r += dr
+                c += dc
+        return final_moves
+
+    def __str__(self):
+        return f'Queen({self.color}) at position {self.position}'
 
 
 class King(Piece):
-    pass
+    def possible_moves(self):
+        row, col = self.position
+        moves = [
+            (row + 1, col), (row - 1, col),
+            (row, col + 1), (row, col - 1),
+            (row + 1, col + 1), (row + 1, col - 1),
+            (row - 1, col + 1), (row - 1, col - 1)
+        ]
+        final_moves = []
+        for move in moves:
+            if self.is_position_on_board(move):
+                final_moves.append(move)
+        return final_moves
+
+    def __str__(self):
+        return f'King({self.color}) at position {self.position}'
 
 
 if __name__ == "__main__":
