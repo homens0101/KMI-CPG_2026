@@ -1,13 +1,13 @@
 #первый тест
 
 def process_numbers(numbers):
-    result = []  # 1. Создаем пустой список для ответа
+    result = []
 
-    for num in numbers:  # 2. Берем числа из списка по одному
-        if num == 10:  # 3. Сначала проверяем: не десятка ли это?
-            break  # Если 10 — экстренно выходим из цикла!
+    for num in numbers:
+        if num == 10:
+            break
 
-        if num > 5:  # 4. Если не 10, проверяем: больше ли число 5?
-            result.append(num * 2)  # Умножаем на 2 и кладем в result
+        if num > 5:
+            result.append(num * 2)
 
-    return result  # 5. Возвращаем итоговый список
+    return result
