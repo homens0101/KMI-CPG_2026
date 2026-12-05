@@ -1,0 +1,14 @@
+#второй тест
+
+def fetch_and_save_data():
+    response = requests.get(url)
+    posts = response.json()
+
+    for post in posts:
+        u_id = post["userId"]
+        post["userName"] = user_names.get(u_id)
+
+    with open("data.json", "w", encoding="utf-8") as f:
+        json.dump(posts, f)
+
+    return True
